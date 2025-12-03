@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Fateh's Photography</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        stone: {
+                            850: '#1f1f1f',
+                            900: '#121212',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #121212; }
+        ::-webkit-scrollbar-thumb { background: #444; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #666; }
+        .no-scroll { overflow: hidden; }
+        .image-fade-in { opacity: 0; transition: opacity 0.5s ease-in-out; }
+        .image-loaded { opacity: 1; }
+    </style>
+</head>
+<body class="bg-stone-900 text-stone-100 antialiased selection:bg-white selection:text-black"> <!-- making the selection of stuff white instead of the usual blue -->
+
+    <!-- navi controls for the site -->
+    <nav class="fixed w-full z-40 bg-stone-900/80 backdrop-blur-md border-b border-white/10 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- logo / title at the top of the screen-->
+                <a href="#" class="font-serif text-2xl tracking-widest hover:text-gray-300 transition-colors">Fatehjit Singh</a>
+
+                <!-- Menu button for the big screeeen (deskotop mode) -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="index.html#gallery" class="text-sm uppercase tracking-widest hover:text-gray-400 transition-colors">Photography</a>
+                    <a href="index.html#about" class="text-sm uppercase tracking-widest hover:text-gray-400 transition-colors">About me</a>
+                    <a href="index.html#contact" class="text-sm uppercase tracking-widest hover:text-gray-400 transition-colors">Contact</a>
+                </div>
+
+                <!-- menu muttons for when broski using phone (on mopbile mode)-->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-gray-300 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- panel for phones -->
+        <div id="mobile-menu" class="hidden md:hidden bg-stone-900 border-t border-white/10 absolute w-full">
+            <div class="px-4 pt-4 pb-8 space-y-4 flex flex-col items-center">
+                <a href="index.html#gallery" class="mobile-link text-lg uppercase tracking-widest py-2">Photography</a>
+                <a href="index.html#about" class="mobile-link text-lg uppercase tracking-widest py-2">About me</a>
+                <a href="index.html#contact" class="mobile-link text-lg uppercase tracking-widest py-2">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="pt-32 pb-10 px-4 text-center">
+        <h1 class="font-serif text-4xl md:text-6xl tracking-tight mb-4">The Collection</h1>
+        <p class="text-sm md:text-base uppercase tracking-[0.3em] text-gray-400">Selected Works & Archives</p>
+    </div>
+
+    <section id="gallery" class="py-10 flex-grow relative">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-wrap justify-center gap-6 mb-12 text-sm uppercase tracking-widest text-gray-400">
+                <button class="filter-btn text-white border-b border-white pb-1" data-filter="all">All</button>
+                <button class="filter-btn hover:text-white transition-colors pb-1" data-filter="cars">Cars</button>
+                <button class="filter-btn hover:text-white transition-colors pb-1" data-filter="landscape">Landscape</button>
+                <button class="filter-btn hover:text-white transition-colors pb-1" data-filter="urban">Urban</button>
+            </div>
+
+            <div class="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6" id="gallery-grid">
+                </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-white/10 bg-stone-900 pt-16 pb-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col items-center">
+            <a href="index.html" class="font-serif text-2xl tracking-widest mb-8">Fatehjit Singh</a>
+            <div class="flex space-x-6 mb-8">
+                <a href="#" class="text-gray-400 hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors"><i data-lucide="mail" class="w-5 h-5"></i></a>
+            </div>
+            <p class="text-xs text-gray-600 tracking-widest uppercase">© 2025 Fatehjit Singh Photography.</p>
+        </div>
+    </footer>
+
+    <div id="lightbox" class="fixed inset-0 z-50 bg-black/95 hidden opacity-0 transition-opacity duration-300 flex items-center justify-center">
+        <button id="lightbox-close" class="absolute top-6 right-6 text-white/70 hover:text-white z-50 p-2">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <button id="lightbox-prev" class="absolute left-4 md:left-8 text-white/50 hover:text-white p-4 hidden md:block">
+            <i data-lucide="chevron-left" class="w-10 h-10"></i>
+        </button>
+        <button id="lightbox-next" class="absolute right-4 md:right-8 text-white/50 hover:text-white p-4 hidden md:block">
+            <i data-lucide="chevron-right" class="w-10 h-10"></i>
+        </button>
+        <div class="relative max-w-7xl max-h-screen p-4 flex flex-col items-center">
+            <img id="lightbox-img" src="" alt="Lightbox" class="max-h-[85vh] max-w-full object-contain shadow-2xl">
+            <div id="lightbox-caption" class="mt-4 text-center text-gray-300 font-light tracking-wide text-sm"></div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // ---------------------------------------------------------
+        // ADD YOUR NEW PHOTOS HERE IN THIS LIST
+        // ---------------------------------------------------------
+        const galleryImages = [
+            { id: 1, src: "images/DSCF7991.jpg", category: 'urban', title: 'Urban Solitude' },
+            { id: 2, src: "images/DSCF8042.jpg", category: 'urban', title: 'Games Day' },
+            { id: 3, src: "images/_DSC3220-Edit.jpg", category: 'landscape', title: 'Morning Mist' },
+            { id: 4, src: "images/DSCF8012.jpg", category: 'urban', title: 'The Store Visit' },
+            { id: 5, src: "images/DSC00195-2.jpg", category: 'urban', title: 'City of sails' },
+            { id: 6, src: "images/DSC09426.jpg", category: 'cars', title: 'Old Merc' },
+            { id: 7, src: "images/DSC00199.jpg", category: 'urban', title: 'Cargo Ship' },
+            { id: 8, src: "images/DSC07359-Edit.jpg", category: 'landscape', title: 'The Blue Water' },
+            { id: 9, src: "images/DSCF8568.jpg", category: 'urban', title: 'Shangai Tower' },
+            { id: 10, src: "images/DSC01901-2.jpg", category: 'cars', title: 'Goldsmiths' },
+            // Add new lines like this:
+            // { id: 11, src: "images/YOUR_NEW_IMAGE.jpg", category: 'landscape', title: 'New Photo Title' },
+        ];
+
+        const galleryGrid = document.getElementById('gallery-grid');
+        
+        function renderGallery(filter = 'all') {
+            galleryGrid.innerHTML = '';
+            
+            // Fix capitalization mismatch issues by converting to lowercase for comparison
+            const filterLower = filter.toLowerCase();
+            
+            const filteredImages = filterLower === 'all' 
+                ? galleryImages 
+                : galleryImages.filter(img => img.category.toLowerCase() === filterLower);
+
+            filteredImages.forEach((img, index) => {
+                const div = document.createElement('div');
+                div.className = 'break-inside-avoid mb-6 group relative cursor-zoom-in overflow-hidden';
+                div.onclick = () => openLightbox(index, filteredImages);
+                
+                div.innerHTML = `
+                    <img src="${img.src}" 
+                         alt="${img.title}" 
+                         loading="lazy"
+                         class="w-full h-auto transform transition-transform duration-700 group-hover:scale-105 image-fade-in"
+                         onload="this.classList.add('image-loaded')">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <div class="text-center transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 px-4"> 
+                            <h3 class="font-serif text-xl italic text-white">${img.title}</h3>
+                            <p class="text-xs uppercase tracking-widest mt-2 text-gray-300">${img.category}</p>
+                        </div>
+                    </div>
+                `;
+                galleryGrid.appendChild(div);
+            });
+        }
+        
+        renderGallery();
+
+        // Filter Logic
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('text-white', 'border-b', 'border-white');
+                    b.classList.add('hover:text-white');
+                });
+                e.target.classList.remove('hover:text-white');
+                e.target.classList.add('text-white', 'border-b', 'border-white');
+                renderGallery(e.target.dataset.filter);
+            });
+        });
+
+        // Lightbox Logic
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        let currentLightboxIndex = 0;
+        let currentLightboxImages = [];
+
+        function openLightbox(index, images) {
+            currentLightboxImages = images;
+            currentLightboxIndex = index;
+            updateLightboxContent();
+            lightbox.classList.remove('hidden');
+            setTimeout(() => lightbox.classList.remove('opacity-0'), 10);
+            document.body.classList.add('no-scroll');
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('opacity-0');
+            setTimeout(() => {
+                lightbox.classList.add('hidden');
+                lightboxImg.src = ''; 
+            }, 300);
+            document.body.classList.remove('no-scroll');
+        }
+
+        function updateLightboxContent() {
+            const img = currentLightboxImages[currentLightboxIndex];
+            lightboxImg.src = img.src;
+            lightboxCaption.textContent = `${img.title} — ${img.category.toUpperCase()}`;
+        }
+
+        function nextImage(e) {
+            if(e) e.stopPropagation();
+            currentLightboxIndex = (currentLightboxIndex + 1) % currentLightboxImages.length;
+            updateLightboxContent();
+        }
+
+        function prevImage(e) {
+            if(e) e.stopPropagation();
+            currentLightboxIndex = (currentLightboxIndex - 1 + currentLightboxImages.length) % currentLightboxImages.length;
+            updateLightboxContent();
+        }
+
+        document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+        document.getElementById('lightbox-next').addEventListener('click', nextImage);
+        document.getElementById('lightbox-prev').addEventListener('click', prevImage);
+        lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') nextImage();
+            if (e.key === 'ArrowLeft') prevImage();
+        });
+
+        // Mobile Menu
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileBtn.innerHTML = mobileMenu.classList.contains('hidden') 
+                ? '<i data-lucide="menu" class="w-6 h-6"></i>' 
+                : '<i data-lucide="x" class="w-6 h-6"></i>';
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<!-- Portfolio site - fuking vibe coded and copy pasted -->
+
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fateh's Photography Portfolio</title>
+    
+    <!--  importing fonts to use -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+	<!-- importing other important shit -->
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        stone: {
+                            850: '#1f1f1f',
+                            900: '#121212',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+
+    <style> <!-- css style shit -->
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #121212;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #444;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #666;
+        }
+
+        /* Hide scrollbar for lightbox but allow scroll */
+        .no-scroll {
+            overflow: hidden;
+        }
+
+        /* Loader Animation */ <!-- might not even be needed???? -->
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #333;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .image-fade-in {
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .image-loaded {
+            opacity: 1;
+        }
+    </style>
+	
+</head>
+<body class="bg-stone-900 text-stone-100 antialiased selection:bg-white selection:text-black"> <!-- making the selection of stuff white instead of the usual blue -->
+
+    <!-- navi controls for the site -->
+    <nav class="fixed w-full z-40 bg-stone-900/80 backdrop-blur-md border-b border-white/10 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- logo / title at the top of the screen-->
+                <a href="#" class="font-serif text-2xl tracking-widest hover:text-gray-300 transition-colors">Fatehjit Singh</a>
+
+                <!-- Menu button for the big screeeen (deskotop mode) -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#gallery" class="text-sm uppercase tracking-widest hover:text-gray-400 transition-colors">Photography</a>
+                    <a href="#about" class="text-sm uppercase tracking-widest hover:text-gray-400 transition-colors">About me</a>
+                    <a href="#contact" class="text-sm uppercase tracking-widest hover:text-gray-400 transition-colors">Contact</a>
+                </div>
+
+                <!-- menu muttons for when broski using phone (on mopbile mode)-->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-gray-300 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- panel for phones -->
+        <div id="mobile-menu" class="hidden md:hidden bg-stone-900 border-t border-white/10 absolute w-full">
+            <div class="px-4 pt-4 pb-8 space-y-4 flex flex-col items-center">
+                <a href="#gallery" class="mobile-link text-lg uppercase tracking-widest py-2">Photography</a>
+                <a href="#about" class="mobile-link text-lg uppercase tracking-widest py-2">About me</a>
+                <a href="#contact" class="mobile-link text-lg uppercase tracking-widest py-2">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- the top section -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- overlay with the background photo at the top -->
+        <div class="absolute inset-0 z-0">
+		<!-- the background image "images/DSC01387-2.jpg" -->
+            <img src="images/DSC00399-Edit.jpg"
+                 alt="Hero Background" 
+                 class="w-full h-full object-cover opacity-60">
+            <div class="absolute inset-0 bg-gradient-to-b from-stone-900/30 via-transparent to-stone-900"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 animate-fade-in-up">
+            <p class="text-sm md:text-base uppercase tracking-[0.3em] mb-4 text-gray-300">Fatehjit Singh | Photography Portfolio</p>
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl mb-6 tracking-tight">Capturing <br/><span class="italic text-gray-400">Moments</span> in Time</h1>
+            <div class="mt-10">
+                <a href="#gallery" class="inline-block border border-white/30 hover:border-white px-8 py-3 text-sm uppercase tracking-widest transition-all duration-300 hover:bg-white hover:text-black">
+                    View Selected Works
+                </a>
+            </div>
+        </div>
+
+        <!-- arrow point downt to photos at the top-->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i data-lucide="arrow-down" class="w-6 h-6 text-white/50"></i>
+        </div>
+    </header>
+
+    <!-- the Galary section-->
+    <section id="gallery" class="py-20 md:py-32 bg-stone-900 relative">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-3xl md:text-4xl italic">Selected Works</h2>
+                <div class="w-12 h-0.5 bg-white/20 mx-auto mt-4"></div>
+            </div>
+
+            <!-- Filter buttons (not really funtional ATM) -->
+            <div class="flex flex-wrap justify-center gap-6 mb-12 text-sm uppercase tracking-widest text-gray-400">
+                <button class="filter-btn text-white border-b border-white pb-1" data-filter="all">All</button>
+                <button class="filter-btn hover:text-white transition-colors pb-1" data-filter="cars">Cars</button>
+                <button class="filter-btn hover:text-white transition-colors pb-1" data-filter="landscape">Landscape</button>
+                <button class="filter-btn hover:text-white transition-colors pb-1" data-filter="urban">Urban</button>
+            </div>
+
+            <!-- Masonry grid for the selection photos -->
+            <div class="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6" id="gallery-grid">
+                <!-- Java scrip??? -->
+            </div>
+        </div>
+		
+		
+		
+		<!-- TO BE UPDATED WHEN I ADD A PAGE FOR THE GALLARY -->
+		<div class="mt-10 flex items-center justify-center overflow-hidden" >
+                <a href="gallery.html" class="inline-block border border-white/30 hover:border-white px-8 py-3 text-sm uppercase tracking-widest transition-all duration-300 hover:bg-white hover:text-black">
+                    View collection
+					</a>
+            </div>
+		
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-stone-850"> <!-- background colour for this section -->
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center"> <!-- center section = -->
+                <div class="relative group">
+                    <!--<div class="absolute -inset-4 border border-white/10 transform translate-x-2 translate-y-2 transition-transform duration-500 group-hover:translate-x-4 group-hover:translate-y-4"></div> --->
+                    <img src="images/DSC00123.jpg"
+                         alt="Me, The Photographer" 
+						 align="right"
+                         class="relative w-full h-[400px] object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                </div>
+                <div class="md:pl-10">
+                    <h2 class="font-serif text-4xl mb-6">Behind the Lens</h2>
+                    <p class="text-gray-400 mb-6 leading-relaxed font-light">
+                        I'm Fateh, a 25-year-old Electrical Engineer with a deep passion for photography. This portfolio represents my creative outlet.
+                    </p>
+                    <p class="text-gray-400 mb-8 leading-relaxed font-light">
+                        I enjoy documenting the world around me, and this collection is a showcase of the interesting moments, sights, and details I've captured on my journey. From  street scenes and epic landscapes to just about any quirky or beautiful thing I happen to stumble upon. If it's interesting, I'm shooting it!
+                    </p>
+                    
+					<!-- 
+                    <div class="grid grid-cols-3 gap-8 mb-8 border-t border-white/10 pt-8">
+                        <div>
+                            <span class="block text-2xl font-serif">7+</span>
+                            <span class="text-xs uppercase tracking-widest text-gray-500">Years Exp.</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl font-serif">$ ∞ </span>
+                            <span class="text-xs uppercase tracking-widest text-gray-500">spent on this hobby</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl font-serif">$0</span>
+                            <span class="text-xs uppercase tracking-widest text-gray-500">made back :)</span>
+                        </div>
+                    </div>
+		
+                    <img src="images/signature.png" alt="Signature" class="opacity-90" align="left">
+					-->
+					<img src="images/signature.png" alt="Signature" class="opacity-90" align="left">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- messages section ----- THIS MIGHT GET DELETED-->
+	<!--
+    <section id="contact" class="py-20 md:py-32 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="font-serif text-4xl mb-2">Get in Touch</h2>
+            <p class="text-gray-400 mb-12 font-light">Thank you for viewing my portfolio. Feel free to say hello!</p>
+
+            <form class="space-y-6 max-w-lg mx-auto text-left" onsubmit="event.preventDefault(); alert('Thanks - This is a work in progress ATM');">
+                <div>
+                    <label for="name" class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Name</label>
+                    <input type="text" id="name" class="w-full bg-transparent border-b border-white/20 py-3 text-white focus:outline-none focus:border-white transition-colors" placeholder="John Doe" required>
+                </div>
+                <div>
+                    <label for="email" class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Email</label>
+                    <input type="email" id="email" class="w-full bg-transparent border-b border-white/20 py-3 text-white focus:outline-none focus:border-white transition-colors" placeholder="john@example.com" required>
+                </div>
+                <div>
+                    <label for="message" class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Message</label>
+                    <textarea id="message" rows="2" class="w-full bg-transparent border-b border-white/20 py-3 text-white focus:outline-none focus:border-white transition-colors resize-none" placeholder="What do you have to say" required></textarea>
+                </div>
+                <div class="pt-6 text-center">
+                    <button type="submit" class="bg-white text-black px-10 py-3 text-sm uppercase tracking-widest hover:bg-gray-200 transition-colors font-medium w-full md:w-auto">
+                        Send Message
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section> -->
+	<section id="contact" class="py-20 md:py-12 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="font-serif text-4xl mb-4">Get in Touch</h2>
+            <p class="text-gray-400 font-light">
+                Thank you for viewing my portfolio.
+            </p>
+			<p class="text-gray-400 mb-12 font-light">
+               Feel free to connect with me on socials or drop me an email.
+            </p>
+
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6">
+                
+                <a href="https://www.instagram.com/sonik_75" target="_blank" 
+                   class="group flex items-center justify-center min-w-[200px] border border-white/30 hover:border-white px-8 py-3 text-sm uppercase tracking-widest transition-all duration-300 hover:bg-white hover:text-black">
+                    <i data-lucide="instagram" class="w-5 h-5 mr-3 opacity-70 group-hover:opacity-100"></i>
+                    Instagram
+                </a>
+
+                <a href="https://www.linkedin.com/in/fatehjit-singh-66b96013b/" target="_blank" 
+                   class="group flex items-center justify-center min-w-[200px] border border-white/30 hover:border-white px-8 py-3 text-sm uppercase tracking-widest transition-all duration-300 hover:bg-white hover:text-black">
+                    <i data-lucide="linkedin" class="w-5 h-5 mr-3 opacity-70 group-hover:opacity-100"></i>
+                    LinkedIn
+                </a>
+
+                <a href="mailto:fatehjittalwar@gmail.com" 
+                   class="group flex items-center justify-center min-w-[200px] border border-white/30 hover:border-white px-8 py-3 text-sm uppercase tracking-widest transition-all duration-300 hover:bg-white hover:text-black">
+                    <i data-lucide="mail" class="w-5 h-5 mr-3 opacity-70 group-hover:opacity-100"></i>
+                    Email Me
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- footer-->
+    <footer class="border-t border-white/10 bg-stone-900 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col items-center">
+            <a href="#" class="font-serif text-2xl tracking-widest mb-8">Fatehjit Singh</a>
+            
+			<!-- The social button -  WORK IN FUKING PROGRESS -->
+			<!---
+            <div class="flex space-x-6 mb-8">
+                <a href="#" class="text-gray-400 hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors"><i data-lucide="mail" class="w-5 h-5"></i></a>
+            </div> --->
+
+            <p class="text-xs text-gray-600 tracking-widest uppercase">© 2025 Fatehjit Singh Photography. All rights reserved.</p>
+        </div>
+    </footer>
+
+<!-- Some copy pasted stuff to make it pretty -->
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 z-50 bg-black/95 hidden opacity-0 transition-opacity duration-300 flex items-center justify-center">
+        <!-- Close Button -->
+        <button id="lightbox-close" class="absolute top-6 right-6 text-white/70 hover:text-white z-50 p-2">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+
+        <!-- Nav Buttons -->
+        <button id="lightbox-prev" class="absolute left-4 md:left-8 text-white/50 hover:text-white p-4 hidden md:block">
+            <i data-lucide="chevron-left" class="w-10 h-10"></i>
+        </button>
+        <button id="lightbox-next" class="absolute right-4 md:right-8 text-white/50 hover:text-white p-4 hidden md:block">
+            <i data-lucide="chevron-right" class="w-10 h-10"></i>
+        </button>
+
+        <!-- Image Container -->
+        <div class="relative max-w-7xl max-h-screen p-4 flex flex-col items-center">
+            <img id="lightbox-img" src="" alt="Lightbox" class="max-h-[85vh] max-w-full object-contain shadow-2xl">
+            <div id="lightbox-caption" class="mt-4 text-center text-gray-300 font-light tracking-wide text-sm"></div>
+        </div>
+    </div>
+
+    <script>
+        // getting the icons
+        lucide.createIcons();
+
+        // images to show
+        const galleryImages = [
+            { id: 1, src: "images/DSCF7991.jpg", category: 'urban', title: 'Urban Solitude' },
+            { id: 2, src: "images/DSCF8042.jpg", category: 'urban', title: 'Games Day' },
+            { id: 3, src: "images/_DSC3220-Edit.jpg", category: 'landscape', title: 'Morning Mist - Three Sisters' },
+            { id: 4, src: "images/DSCF8012.jpg", category: 'Urban', title: 'The Store Visit' },
+            { id: 5, src: "images/DSC00195-2.jpg", category: 'urban', title: 'City of sails at night' },
+            { id: 6, src: "images/DSC09426.jpg", category: 'cars', title: 'Old Merc' },
+            { id: 7, src: "images/DSC00199.jpg", category: 'urban', title: 'The blue and white cargo ship' },
+            { id: 8, src: "images/DSC07359-Edit.jpg", category: 'landscape', title: 'The Blue Water' },
+            { id: 9, src: "images/DSCF8568.jpg", category: 'urban', title: 'Shangai tower from old town' },
+			{ id: 10, src: "images/DSC01901-2.jpg", category: 'cars', title: 'The Duniden Goldsmiths' },
+			
+        ];
+
+        // populate the shit
+        const galleryGrid = document.getElementById('gallery-grid');
+        
+        function renderGallery(filter = 'all') {
+            galleryGrid.innerHTML = '';
+            
+            const filteredImages = filter === 'all' 
+                ? galleryImages 
+                : galleryImages.filter(img => img.category === filter);
+
+            filteredImages.forEach((img, index) => {
+                const div = document.createElement('div');
+                div.className = 'break-inside-avoid mb-6 group relative cursor-zoom-in overflow-hidden';
+                div.onclick = () => openLightbox(index, filteredImages);
+                
+                div.innerHTML = `
+                    <img src="${img.src}" 
+                         alt="${img.title}" 
+                         loading="lazy"
+                         class="w-full h-auto transform transition-transform duration-700 group-hover:scale-105 image-fade-in"	//make it pretty
+                         onload="this.classList.add('image-loaded')">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <div class="text-center transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300"> 
+                            <h3 class="font-serif text-xl italic">${img.title}</h3>
+                            <p class="text-xs uppercase tracking-widest mt-2 text-gray-300">${img.category}</p>
+                        </div>
+                    </div>
+                `;
+                galleryGrid.appendChild(div);
+            });
+        }
+		
+<!-- More copy pasted shit -->
+        renderGallery();
+
+        // Filter Logic
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                // Update active state
+                filterBtns.forEach(b => {
+                    b.classList.remove('text-white', 'border-b', 'border-white');
+                    b.classList.add('hover:text-white');
+                });
+                e.target.classList.remove('hover:text-white');
+                e.target.classList.add('text-white', 'border-b', 'border-white');
+                
+                renderGallery(e.target.dataset.filter);
+            });
+        });
+
+        // Lightbox Logic
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        let currentLightboxIndex = 0;
+        let currentLightboxImages = [];
+
+        function openLightbox(index, images) {
+            currentLightboxImages = images;
+            currentLightboxIndex = index;
+            updateLightboxContent();
+            
+            lightbox.classList.remove('hidden');
+            // Small delay to allow display:block to apply before opacity transition
+            setTimeout(() => {
+                lightbox.classList.remove('opacity-0');
+            }, 10);
+            document.body.classList.add('no-scroll');
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('opacity-0');
+            setTimeout(() => {
+                lightbox.classList.add('hidden');
+                lightboxImg.src = ''; 
+            }, 300);
+            document.body.classList.remove('no-scroll');
+        }
+
+        function updateLightboxContent() {
+            const img = currentLightboxImages[currentLightboxIndex];
+            lightboxImg.src = img.src;
+            lightboxCaption.textContent = `${img.title} — ${img.category.toUpperCase()}`;
+        }
+
+        function nextImage(e) {
+            if(e) e.stopPropagation();
+            currentLightboxIndex = (currentLightboxIndex + 1) % currentLightboxImages.length;
+            updateLightboxContent();
+        }
+
+        function prevImage(e) {
+            if(e) e.stopPropagation();
+            currentLightboxIndex = (currentLightboxIndex - 1 + currentLightboxImages.length) % currentLightboxImages.length;
+            updateLightboxContent();
+        }
+
+        // Lightbox Event Listeners
+        document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+        document.getElementById('lightbox-next').addEventListener('click', nextImage);
+        document.getElementById('lightbox-prev').addEventListener('click', prevImage);
+        
+        // Close on background click
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') nextImage();
+            if (e.key === 'ArrowLeft') prevImage();
+        });
+
+        // Mobile Menu Logic
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenu.classList.contains('hidden') ? 'menu' : 'x';
+            // Re-render icon (Lucide needs to re-scan or we manually replace svg)
+            // Simplified for this demo:
+            if(mobileMenu.classList.contains('hidden')){
+                mobileBtn.innerHTML = '<i data-lucide="menu" class="w-6 h-6"></i>';
+            } else {
+                mobileBtn.innerHTML = '<i data-lucide="x" class="w-6 h-6"></i>';
+            }
+            lucide.createIcons();
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileBtn.innerHTML = '<i data-lucide="menu" class="w-6 h-6"></i>';
+                lucide.createIcons();
+            });
+        });
+
+        // Navbar Background on Scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-stone-900/95', 'shadow-lg');
+                navbar.classList.remove('bg-stone-900/80');
+            } else {
+                navbar.classList.remove('bg-stone-900/95', 'shadow-lg');
+                navbar.classList.add('bg-stone-900/80');
+            }
+        });
+
+    </script>
+</body>
+</html>
